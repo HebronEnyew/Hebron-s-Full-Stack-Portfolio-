@@ -110,11 +110,11 @@ export function HeroSection() {
           className="hidden lg:flex lg:col-span-3 flex-col gap-4 font-mono text-xs"
         >
           <div className="w-fit border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm p-5 rounded shadow-md">
-            <span className="text-[#EF4444] font-bold text-4xl block">5+</span>
+            <span className="text-[#EF4444] font-bold text-4xl block">8+</span>
             <span className="text-neutral-400 uppercase tracking-widest text-[10px]">Projects Built</span>
           </div>
           <div className="w-fit border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm p-4 rounded text-left shadow-md">
-            <span className="text-[#EF4444] font-bold text-4xl block">97.8%</span>
+            <span className="text-[#EF4444] font-bold text-4xl block">98.9%</span>
             <span className="text-neutral-400 uppercase tracking-widest text-[10px]">Client Satisfaction</span>
           </div>
         </motion.div>

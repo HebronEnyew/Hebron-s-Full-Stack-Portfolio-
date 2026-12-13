@@ -55,19 +55,19 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen h-100hv w-full flex flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-10"
+      className="relative min-h-dvh w-full flex flex-col items-center justify-between overflow-x-hidden px-4 pt-20 sm:pt-24 pb-6 sm:pb-10"
     >
       <MovingCellsCanvas />
 
-      <div className="absolute top-26 sm:top-32 left-0 right-0 z-20 max-w-8xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 px-6 font-mono text-xs text-neutral-300">
+      <div className="relative z-20 max-w-8xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 px-2 sm:px-6 font-mono text-[11px] sm:text-xs text-neutral-300 text-center sm:text-left">
         {/* Left Side: Availability Status */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, type: "spring", stiffness: 120 }}
-          className="flex items-center gap-2"
+          className="flex items-center justify-center gap-2"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500 animate-pulse"></span>
           <span className="font-semibold text-neutral-500 tracking-wider">
             AVAILABLE FOR ANY FULL-STACK DEVELOPMENT
           </span>
@@ -77,9 +77,9 @@ export function HeroSection() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, type: "spring", stiffness: 120 }}
-          className="flex items-center gap-2"
+          className="flex items-center justify-center gap-2"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500 animate-pulse"></span>
           <span className="font-semibold text-neutral-500 tracking-wider">
             Addis Ababa Based
           </span>
@@ -90,7 +90,7 @@ export function HeroSection() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, type: "spring", stiffness: 120 }}
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
         >
           <span className="font-semibold text-neutral-500">{dateStr}</span>
           <span className="text-neutral-500">/</span>
@@ -101,7 +101,7 @@ export function HeroSection() {
       </div>
 
       {/* Main Grid Container */}
-      <div className="relative z-10 max-w-8xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center justify-between gap-8 mt-24 sm:mt-20">
+      <div className="relative z-10 max-w-8xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center justify-between gap-6 lg:gap-8 my-auto pt-4 sm:pt-6">
         {/* Left Side Metric Box */}
         <motion.div
           initial={{ opacity: 0, x: -60 }}
@@ -121,7 +121,7 @@ export function HeroSection() {
 
         {/* Center Content Section */}
         <div className="col-span-1 lg:col-span-6 flex flex-col items-center text-center">
-          <div className="min-h-34 sm:min-h-32 md:min-h-36 flex items-center justify-center overflow-hidden w-full px-2 lg:mt-10 lg:mb-26 mb-6">
+          <div className="min-h-20 sm:min-h-32 md:min-h-36 flex items-center justify-center overflow-hidden w-full px-2 lg:mt-10 lg:mb-26 mb-4 sm:mb-6">
             <AnimatePresence mode="wait">
               <motion.h1
                 key={roles[currentRoleIndex]}
@@ -150,7 +150,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35, type: "spring", stiffness: 110 }}
-            className="flex flex-wrap items-center justify-center gap-3 w-full font-mono text-xs mb-10"
+            className="flex flex-wrap items-center justify-center gap-3 w-full font-mono text-xs mb-6 sm:mb-10"
           >
             {/* GitHub Box */}
             <a
@@ -191,7 +191,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
-            className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-neutral-400 mb-10"
+            className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-neutral-400 mb-6 sm:mb-10"
           >
             {["JavaScript","React.js","Next.js", "Node.js", "Express.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Three.js"].map(
               (tech) => (
@@ -240,7 +240,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex lg:hidden col-span-1 justify-around w-full border-t border-neutral-900 pt-6 pb-8 font-mono text-xs text-center"
+          className="flex lg:hidden col-span-1 justify-around w-full border-t border-neutral-900 pt-4 pb-2 font-mono text-xs text-center"
         >
           <div>
             <span className="text-[#EF4444] font-bold block text-sm">10+</span>

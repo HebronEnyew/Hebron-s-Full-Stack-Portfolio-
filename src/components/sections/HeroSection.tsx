@@ -55,7 +55,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 pt-20 pb-12"
+      className="relative min-h-screen h-100hv w-full flex flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-10"
     >
       <MovingCellsCanvas />
 

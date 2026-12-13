@@ -149,7 +149,7 @@ export function Navbar() {
 
           {/* Resume CTA Box */}
           <a
-            href="/resume.pdf"
+            href="https://drive.google.com/file/d/1uiKjvMVLVaBS79s-L8YDrvoZifrAxBW3/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className={`hidden sm:flex border px-4 py-2 font-mono text-[11px] uppercase tracking-widest hover:border-[#EF4444] hover:bg-[#EF4444]/10 transition-all items-center gap-1.5 ${

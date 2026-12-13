@@ -17,7 +17,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "HE | Full-Stack Software Engineer",
+  title: "Hebron Enyew | Full-Stack Developer",
   description: "Portfolio of Hebron Enyew, Full-Stack Software Engineer",
 };
 

@@ -98,11 +98,12 @@ export function MovingCellsCanvas() {
 
     // 6. Animation Loop
     let animationFrameId: number;
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const elapsedTime = clock.getElapsedTime();
+      timer.update();
+      const elapsedTime = timer.getElapsed();
 
       // Smooth mouse interpolation (lerp)
       mouse.x += (mouse.targetX - mouse.x) * 0.035;
@@ -190,7 +191,7 @@ export function MovingCellsCanvas() {
       if (currentMount && renderer.domElement) {
         currentMount.removeChild(renderer.domElement);
       }
-      renderer.dispose();
+      timer.dispose();
     };
   }, []);
 

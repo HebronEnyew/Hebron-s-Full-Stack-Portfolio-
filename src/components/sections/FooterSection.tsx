@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { useSyncExternalStore } from "react";
 
 interface FooterLink {
   label: string;
@@ -64,8 +65,19 @@ function FooterSocialIcon({ kind }: { kind: "github" | "telegram" | "email" | "u
 }
 
 export function FooterSection() {
+    const getYear = () => new Date().getFullYear();
 
-  const CURRENT_YEAR = new Date().getFullYear();
+    const getServerYear = () => 2026;
+
+    function useCurrentYear() {
+    return useSyncExternalStore(
+        () => () => {},
+        getYear,
+        getServerYear
+    );
+    }
+
+  const CURRENT_YEAR = useCurrentYear();
   return (
     <footer
       id="footer"

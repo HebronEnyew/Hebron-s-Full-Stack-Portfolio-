@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -12,9 +11,10 @@ export function ContactSection() {
     message: "",
   });
 
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (
@@ -26,14 +26,33 @@ export function ContactSection() {
     }
 
     setStatus("sending");
+    setErrorMessage("");
 
-    setTimeout(() => {
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setErrorMessage(data?.error || "Could not send message. Please try again.");
+        setStatus("error");
+        return;
+      }
+
       setStatus("sent");
-    }, 600);
+    } catch {
+      setErrorMessage("Network error while sending. Please try again.");
+      setStatus("error");
+    }
   };
 
   const handleReset = () => {
     setFormData({ fullName: "", email: "", phone: "", message: "" });
+    setErrorMessage("");
     setStatus("idle");
   };
 
@@ -143,7 +162,7 @@ export function ContactSection() {
                   className="mb-2 font-mono text-[12px] uppercase tracking-[0.22em]"
                   style={{ color: accent }}
                 >
-                  MESSAGE PREPARED
+                  MESSAGE SENT
                 </p>
 
                 <h3
@@ -156,13 +175,11 @@ export function ContactSection() {
                 </h3>
 
                 <p className="mb-6 max-w-lg font-mono text-xs leading-relaxed text-black/60">
-                  Your inquiry has been prepared for{" "}
+                  Your inquiry has been sent to{" "}
                   <span className="text-black">
                     hebronenyeww@gmail.com
                   </span>
-                  . Connect your email API or form handler inside{" "}
-                  <code style={{ color: accent }}>handleSubmit</code> to send
-                  it live.
+                  . I&apos;ll get back to you as soon as possible.
                 </p>
 
                 <button
@@ -307,6 +324,12 @@ export function ContactSection() {
                     className="w-full border-b border-[#211A17]/25 bg-transparent pb-2.5 font-mono text-sm text-black outline-none transition-colors duration-300 focus:border-[#6B3028]"
                   />
                 </div>
+
+                {status === "error" && errorMessage && (
+                  <p className="font-mono text-xs" style={{ color: accent }}>
+                    {errorMessage}
+                  </p>
+                )}
 
                 {/* Submit Arrow */}
                 <div className="flex items-center justify-end pt-2">
